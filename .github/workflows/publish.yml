@@ -16,7 +16,7 @@ on:
         required: false
         default: ""
       package-name:
-        description: "npm package name (e.g. shirones)"
+        description: "npm package name (e.g. shirone)"
         required: false
         default: ""
       mode:
@@ -37,10 +37,10 @@ permissions:
   contents: read
 
 env:
-  SHIRONES_UPSTREAM_REPO: ${{ github.event.inputs.upstream-repo || 'https://github.com/LyraVoid/Shirone.git' }}
-  SHIRONES_UPSTREAM_REF: ${{ github.event.inputs.ref || 'main' }}
-  SHIRONES_PACKAGE_NAME: ${{ github.event.inputs.package-name || 'shirones' }}
-  SHIRONES_PACKAGE_VERSION: ${{ github.event.inputs.version }}
+  SHIRONE_UPSTREAM_REPO: ${{ github.event.inputs.upstream-repo || 'https://github.com/LyraVoid/Shirone.git' }}
+  SHIRONE_UPSTREAM_REF: ${{ github.event.inputs.ref || 'main' }}
+  SHIRONE_PACKAGE_NAME: ${{ github.event.inputs.package-name || 'shirone' }}
+  SHIRONE_PACKAGE_VERSION: ${{ github.event.inputs.version }}
 
 jobs:
   build:
@@ -96,7 +96,7 @@ jobs:
 
           - name: Validate config and component overrides
             if: ${{ inputs.mode != 'publish-only' }}
-            run: SHIRONES_OVERTEST_SKIP_BUILD=1 pnpm override-test
+            run: SHIRONE_OVERTEST_SKIP_BUILD=1 pnpm override-test
 
       - name: Summary
         run: |
@@ -106,8 +106,8 @@ jobs:
           | field | value |
           | --- | --- |
           | mode | \`${{ inputs.mode }}\` |
-          | repo | \`$SHIRONES_UPSTREAM_REPO\` |
-          | ref | \`$SHIRONES_UPSTREAM_REF\` |
+          | repo | \`$SHIRONE_UPSTREAM_REPO\` |
+          | ref | \`$SHIRONE_UPSTREAM_REF\` |
           | commit | \`$(cat workspace/.synced-sha)\` |
           | routes | $(node -p "require('./dist/manifest.json').counts.routes") |
           | components | $(node -p "require('./dist/manifest.json').counts.components") |

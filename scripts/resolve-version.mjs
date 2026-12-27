@@ -8,7 +8,7 @@
  * another repository just to change a number.
  *
  * Instead:
- *   - `SHIRONES_PACKAGE_VERSION=1.2.3` publishes exactly that version;
+ *   - `SHIRONE_PACKAGE_VERSION=1.2.3` publishes exactly that version;
  *   - otherwise the latest version on npm gets a patch bump;
  *   - if the package name has no published versions, the seed is `0.0.0` —
  *     deliberately *not* the theme's own version, which describes the source
@@ -55,7 +55,7 @@ function latestRelease(versions) {
 	return releases[0];
 }
 
-const requested = (process.env.SHIRONES_PACKAGE_VERSION ?? "").trim();
+const requested = (process.env.SHIRONE_PACKAGE_VERSION ?? "").trim();
 const published = publishedVersions();
 
 let version;
@@ -96,7 +96,7 @@ console.log(`[version] ${PACKAGE_NAME}@${version} (${reason})`);
 
 // Hand the decision to the following steps, which must not re-derive it.
 if (process.env.GITHUB_ENV) {
-	appendFileSync(process.env.GITHUB_ENV, `SHIRONES_PACKAGE_VERSION=${version}\n`);
+	appendFileSync(process.env.GITHUB_ENV, `SHIRONE_PACKAGE_VERSION=${version}\n`);
 }
 if (process.env.GITHUB_OUTPUT) {
 	appendFileSync(process.env.GITHUB_OUTPUT, `version=${version}\n`);

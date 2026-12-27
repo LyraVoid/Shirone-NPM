@@ -15,7 +15,7 @@ import {
 const ICONS = {
 	control: "material-symbols:home",
 	unused: "material-symbols:abc",
-	unknown: "material-symbols:shirones-probe-no-such-icon",
+	unknown: "material-symbols:shirone-probe-no-such-icon",
 };
 const SVG = '<svg viewBox="0 0 24 24"><path d="M0 0"/></svg>';
 const page = (control, unused, unknown) =>
@@ -24,7 +24,7 @@ const page = (control, unused, unknown) =>
 	`<span data-icon-probe="unknown">${unknown}</span></body>`;
 
 function temporaryDirectory(t) {
-	const directory = mkdtempSync(join(tmpdir(), "shirones-icon-probe-"));
+	const directory = mkdtempSync(join(tmpdir(), "shirone-icon-probe-"));
 	t.after(() => rmSync(directory, { recursive: true, force: true }));
 	return directory;
 }
@@ -46,7 +46,7 @@ test("the unused icon is one nothing references, the control one something does"
 	assert.deepEqual(icons, {
 		control: "material-symbols:abc",
 		unused: "material-symbols:home",
-		unknown: "material-symbols:shirones-probe-no-such-icon",
+		unknown: "material-symbols:shirone-probe-no-such-icon",
 	});
 });
 

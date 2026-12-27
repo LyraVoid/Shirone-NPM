@@ -7,19 +7,19 @@ import { checkIconPipeline } from "./icon-contract.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const WORKSPACE = join(ROOT, "workspace", "src", "integration", "index.ts");
-const PLUGIN_CALL = "shironesIconRegeneration(paths, logger),";
+const PLUGIN_CALL = "shironeIconRegeneration(paths, logger),";
 
 /**
  * A minimal integration source that satisfies the contract. Each case mutates
  * exactly one fact, so a failure names one contract term rather than a
  * combination.
  */
-const GOOD = `export async function shirones() {
+const GOOD = `export async function shirone() {
 	updateConfig({
 		vite: {
 			plugins: [
 				{ name: "other" },
-				shironesIconRegeneration(paths, logger),
+				shironeIconRegeneration(paths, logger),
 			],
 		},
 	});
@@ -30,7 +30,7 @@ const aliases = [
 		replacement: join(src, "components/atoms/display/Icon.svelte"),
 	},
 ];
-export default shirones;
+export default shirone;
 `;
 
 test("a source that registers the plugin and redirects the specifier is fine", () => {
@@ -50,7 +50,7 @@ test("a plugin call outside vite.plugins[] is reported", () => {
 	// the icons unregenerated with the contract still green.
 	const source = GOOD.replace(PLUGIN_CALL, "").replace(
 		"const aliases = [",
-		"const registered = shironesIconRegeneration(paths, logger);\nconst aliases = [",
+		"const registered = shironeIconRegeneration(paths, logger);\nconst aliases = [",
 	);
 	const message = checkIconPipeline(source).join(" ");
 	assert.ok(message.includes("never registered in `vite.plugins[]`"));
@@ -75,10 +75,10 @@ test("only the direct updateConfig().vite.plugins[] path satisfies registration"
 
 test("comments, strings, regexes, and templates cannot fake plugin registration", () => {
 	const nonCode = [
-		"/* ] shironesIconRegeneration(paths, logger) */",
-		'"shironesIconRegeneration("',
-		String.raw`/shironesIconRegeneration\(/`,
-		"`] shironesIconRegeneration(paths, logger)`",
+		"/* ] shironeIconRegeneration(paths, logger) */",
+		'"shironeIconRegeneration("',
+		String.raw`/shironeIconRegeneration\(/`,
+		"`] shironeIconRegeneration(paths, logger)`",
 	];
 	for (const fakeCall of nonCode) {
 		const source = GOOD.replace(PLUGIN_CALL, `${fakeCall},`);

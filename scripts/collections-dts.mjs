@@ -28,7 +28,7 @@ export function renderCollectionsDts() {
  *   momentSchema,
  *   specSchema,
  *   seriesSchema,
- * } from "shirones/collections";
+ * } from "shirone/collections";
  *
  * export const collections = {
  *   posts: defineCollection({

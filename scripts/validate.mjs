@@ -10,9 +10,9 @@
  *
  * The packed tarball is deliberate: it verifies the npm `files` whitelist and
  * the exact artifact users install, not merely the source `dist/` directory.
- * Set `SHIRONES_VALIDATE_BUILD=0` to skip both Astro phases while keeping the
+ * Set `SHIRONE_VALIDATE_BUILD=0` to skip both Astro phases while keeping the
  * tarball, scaffold, force-backup and `info` checks. Set
- * `SHIRONES_VALIDATE_SKIP_PRODUCTION_BUILD=1` to skip only the memory-heavy
+ * `SHIRONE_VALIDATE_SKIP_PRODUCTION_BUILD=1` to skip only the memory-heavy
  * production build and route-output assertions while still exercising the dev
  * server smoke test.
  */
@@ -40,9 +40,9 @@ import { CONTENT_ROOT, PACKAGE_NAME } from "./config.mjs";
 const DIST_DIR = resolve("dist");
 const TEST_DIR = resolve(".validate");
 
-const runBuild = process.env.SHIRONES_VALIDATE_BUILD !== "0";
-const skipProductionBuild = process.env.SHIRONES_VALIDATE_SKIP_PRODUCTION_BUILD === "1";
-const packageManager = process.env.SHIRONES_PM ?? "pnpm";
+const runBuild = process.env.SHIRONE_VALIDATE_BUILD !== "0";
+const skipProductionBuild = process.env.SHIRONE_VALIDATE_SKIP_PRODUCTION_BUILD === "1";
+const packageManager = process.env.SHIRONE_PM ?? "pnpm";
 
 function run(command, args, options = {}) {
 	console.log(`  $ ${command} ${args.join(" ")}`);
@@ -152,7 +152,7 @@ function objectKeys(source, openBrace) {
  * upstream means adding it here too.
  *
  * `icon` was here while the theme used `astro-icon` as an Astro integration.
- * That is gone: icons now come from the `shirones:icon-regeneration` Vite
+ * That is gone: icons now come from the `shirone:icon-regeneration` Vite
  * plugin plus the `@iconify/svelte` alias, neither of which appears in the
  * integrations array. Asserting it here would fail forever while the real
  * contract moved, so the check for it lives in `checkIconPipeline()` — which
@@ -214,7 +214,7 @@ if (!existsSync(SOURCE_CONFIG) || !existsSync(INTEGRATION_SOURCE)) {
 	// `ownedKeys` being empty also covers `defineConfig({})`, which would pass
 	// the check above while installing nothing at all. Assert positively that
 	// the delegation is actually there, on the parsed key list rather than on a
-	// whole-file regex — a comment mentioning `shirones()` satisfied that.
+	// whole-file regex — a comment mentioning `shirone()` satisfied that.
 	if (!sourceKeys.includes("integrations")) {
 		fail(
 			"astro.config.mjs does not install the integration: `integrations` is\n" +
@@ -222,9 +222,9 @@ if (!existsSync(SOURCE_CONFIG) || !existsSync(INTEGRATION_SOURCE)) {
 				"  Source mode would build the site with no theme integration at all.",
 		);
 	}
-	if (!/\bshirones\s*\(/.test(sourceFile)) {
+	if (!/\bshirone\s*\(/.test(sourceFile)) {
 		fail(
-			"astro.config.mjs does not delegate to shirones() — source mode would\n" +
+			"astro.config.mjs does not delegate to shirone() — source mode would\n" +
 				"  run without the integration.",
 		);
 	}
@@ -317,7 +317,7 @@ if (existsSync(cliPath)) {
 				`bin/cli.mjs imports ${match[1]} but the package does not ship it:\n` +
 					`  expected at ${relativeTarget}\n` +
 					"  cli.mjs is copied, not bundled. Ship every module it imports\n" +
-					"  beside it, or the published `shirones init` fails with ERR_MODULE_NOT_FOUND.",
+					"  beside it, or the published `shirone init` fails with ERR_MODULE_NOT_FOUND.",
 			);
 		}
 	}
@@ -373,7 +373,7 @@ await writeFile(
 	join(TEST_DIR, "package.json"),
 	`${JSON.stringify(
 		{
-			name: "shirones-validation",
+			name: "shirone-validation",
 			version: "0.0.0",
 			private: true,
 			type: "module",
@@ -417,7 +417,7 @@ console.log("[validate] installing");
 run(packageManager, ["install", "--no-frozen-lockfile", "--loglevel=error"]);
 
 console.log("[validate] running `init`");
-run(packageManager, ["exec", "shirones", "init"]);
+run(packageManager, ["exec", "shirone", "init"]);
 
 // `init` adds the theme's peer dependencies (svelte, the iconify collections)
 // to package.json, exactly as a real user would then install them.
@@ -448,8 +448,8 @@ for (const relativePath of expected) {
 	}
 }
 console.log(`[validate] ✓ scaffold contains ${expected.length} expected entries`);
-if (!(await readFile(join(TEST_DIR, ".gitignore"), "utf8")).includes(".shirones-backup/")) {
-	fail("generated .gitignore does not ignore .shirones-backup/");
+if (!(await readFile(join(TEST_DIR, ".gitignore"), "utf8")).includes(".shirone-backup/")) {
+	fail("generated .gitignore does not ignore .shirone-backup/");
 }
 
 // Every collection the scaffolded `content.config.ts` declares must point at a
@@ -486,31 +486,31 @@ if (!(await readFile(join(TEST_DIR, ".gitignore"), "utf8")).includes(".shirones-
 }
 
 // `--force` deliberately replaces the scaffold. The safety contract is that
-// the complete previous tree is moved to `.shirones-backup/` first. Keep this
+// the complete previous tree is moved to `.shirone-backup/` first. Keep this
 // regression test next to the real init flow so future CLI changes cannot
 // silently delete the recovery copy.
 const postFiles = (await readdir(join(TEST_DIR, CONTENT_ROOT, "content/posts")))
 	.filter((name) => /\.(md|mdx)$/.test(name));
 if (postFiles.length === 0) fail("init produced no post file for the force-safety check");
 const forcePost = join(TEST_DIR, CONTENT_ROOT, "content/posts", postFiles[0]);
-const forceMarker = "\n<!-- shirones validate force-safety marker -->\n";
+const forceMarker = "\n<!-- shirone validate force-safety marker -->\n";
 await writeFile(forcePost, `${await readFile(forcePost, "utf8")}${forceMarker}`, "utf8");
-const forcePublic = join(TEST_DIR, "public", ".shirones-validate-user-file");
+const forcePublic = join(TEST_DIR, "public", ".shirone-validate-user-file");
 await writeFile(forcePublic, "user-owned public asset\n", "utf8");
-run(packageManager, ["exec", "shirones", "init", "--force"]);
+run(packageManager, ["exec", "shirone", "init", "--force"]);
 if ((await readFile(forcePost, "utf8")).includes(forceMarker)) {
 	fail("init --force did not replace user content from the template");
 }
-const backupPost = join(TEST_DIR, ".shirones-backup", CONTENT_ROOT, "content/posts", postFiles[0]);
-const backupPublic = join(TEST_DIR, ".shirones-backup", "public", ".shirones-validate-user-file");
+const backupPost = join(TEST_DIR, ".shirone-backup", CONTENT_ROOT, "content/posts", postFiles[0]);
+const backupPublic = join(TEST_DIR, ".shirone-backup", "public", ".shirone-validate-user-file");
 if (!existsSync(backupPost)) fail("init --force did not back up user content");
 if (!existsSync(backupPublic)) fail("init --force did not back up a user public asset");
-if (!existsSync(join(TEST_DIR, ".shirones-backup", "README.md"))) {
-	fail("init --force did not preserve the replaced README in .shirones-backup");
+if (!existsSync(join(TEST_DIR, ".shirone-backup", "README.md"))) {
+	fail("init --force did not preserve the replaced README in .shirone-backup");
 }
 console.log("[validate] ✓ init --force replaces the scaffold and backs up the previous copy");
 console.log("[validate] running `info`");
-run(packageManager, ["exec", "shirones", "info"]);
+run(packageManager, ["exec", "shirone", "info"]);
 
 // The user project must contain exactly one Astro config, at the root.
 const strayConfigs = (await readdir(join(TEST_DIR, CONTENT_ROOT))).filter((name) =>
@@ -521,7 +521,7 @@ if (strayConfigs.length > 0) {
 }
 
 if (!runBuild) {
-	console.log("[validate] ✓ init verified (build skipped via SHIRONES_VALIDATE_BUILD=0)");
+	console.log("[validate] ✓ init verified (build skipped via SHIRONE_VALIDATE_BUILD=0)");
 	process.exit(0);
 }
 
@@ -535,7 +535,7 @@ const iconProbe = await plantIconProbe();
 
 if (skipProductionBuild) {
 	console.log(
-		"[validate] production build skipped via SHIRONES_VALIDATE_SKIP_PRODUCTION_BUILD=1; dev smoke test remains enabled",
+		"[validate] production build skipped via SHIRONE_VALIDATE_SKIP_PRODUCTION_BUILD=1; dev smoke test remains enabled",
 	);
 } else {
 	console.log("[validate] building the scaffolded site");

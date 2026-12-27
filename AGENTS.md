@@ -75,9 +75,9 @@ discovery.
 pnpm install
 pnpm templates
 pnpm build
-SHIRONES_VALIDATE_SKIP_PRODUCTION_BUILD=1 pnpm validate  # skip static build; dev smoke still runs
-SHIRONES_VALIDATE_BUILD=0 pnpm validate                  # lifecycle/init checks only
-SHIRONES_OVERTEST_SKIP_BUILD=1 pnpm override-test
+SHIRONE_VALIDATE_SKIP_PRODUCTION_BUILD=1 pnpm validate  # skip static build; dev smoke still runs
+SHIRONE_VALIDATE_BUILD=0 pnpm validate                  # lifecycle/init checks only
+SHIRONE_OVERTEST_SKIP_BUILD=1 pnpm override-test
 ```
 
 ## Switching the upstream repo / branch / package name
@@ -88,11 +88,11 @@ three that change most often are also `workflow_dispatch` inputs:
 
 | What | Env var | Workflow input | Default |
 | --- | --- | --- | --- |
-| Theme repository | `SHIRONES_UPSTREAM_REPO` | `upstream-repo` | `https://github.com/LyraVoid/Shirone.git` |
-| Branch or tag to package | `SHIRONES_UPSTREAM_REF` | `ref` | `main` |
-| Published package name | `SHIRONES_PACKAGE_NAME` | `package-name` | `shirones` |
-| Author in package.json | `SHIRONES_PACKAGE_AUTHOR` | — | `LyraVoid` |
-| Repo recorded for provenance | `SHIRONES_PACKAGE_REPOSITORY` | — | this repository |
+| Theme repository | `SHIRONE_UPSTREAM_REPO` | `upstream-repo` | `https://github.com/LyraVoid/Shirone.git` |
+| Branch or tag to package | `SHIRONE_UPSTREAM_REF` | `ref` | `main` |
+| Published package name | `SHIRONE_PACKAGE_NAME` | `package-name` | `shirone` |
+| Author in package.json | `SHIRONE_PACKAGE_AUTHOR` | — | `LyraVoid` |
+| Repo recorded for provenance | `SHIRONE_PACKAGE_REPOSITORY` | — | this repository |
 
 A one-off run against a different fork or branch needs no commit — just pass the
 inputs when dispatching the workflow. To change it permanently, edit the

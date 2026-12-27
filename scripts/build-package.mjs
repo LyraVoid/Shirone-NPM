@@ -6,7 +6,7 @@
  *   dist/
  *     index.js          bundled Astro Integration (Node side)
  *     collections.js    bundled content-collection helper (Vite side)
- *     bin/cli.mjs       `shirones init`
+ *     bin/cli.mjs       `shirone init`
  *     src/**            theme source consumed by Vite at build time
  *     template/**       files copied into a user's project by `init`
  *     types/**          hand-maintained public type declarations
@@ -177,7 +177,7 @@ console.log("[build] bin/cli.mjs");
 
 // `cli.mjs` is **copied, not bundled**, so every relative import it makes has to
 // be shipped beside it. `src/integration/` is excluded from `dist/src/`, so a
-// sibling module there resolves to nothing and `shirones init` dies with
+// sibling module there resolves to nothing and `shirone init` dies with
 // ERR_MODULE_NOT_FOUND in the user's install. Keep the list in step with the
 // theme's imports; validate.mjs asserts these files exist so a new one cannot
 // slip through silently.
@@ -306,20 +306,20 @@ await cp(
 await writeFile(
 	join(DIST_DIR, "index.d.ts"),
 	`import type { AstroIntegration } from "astro";
-import type { ShironesOptions } from "./types/options.js";
+import type { ShironeOptions } from "./types/options.js";
 
 export type {
-  ShironesOptions,
-  ShironesPaths,
-  ShironesFontOptions,
-  ResolvedShironesPaths,
+  ShironeOptions,
+  ShironePaths,
+  ShironeFontOptions,
+  ResolvedShironePaths,
 } from "./types/options.js";
 
 /**
  * The Shirone theme as an Astro integration.
  */
-export declare function shirones(options?: ShironesOptions): AstroIntegration;
-export default shirones;
+export declare function shirone(options?: ShironeOptions): AstroIntegration;
+export default shirone;
 `,
 	"utf8",
 );
@@ -498,13 +498,13 @@ async function scanLocalImports(dir) {
 }
 
 // ── 6. package.json ─────────────────────────────────────────────────────────
-// Register the CLI under both `shirones` and the published package name so
-// `pnpm ${PACKAGE_NAME} init` works alongside `npx shirones init`.
+// Register the CLI under both `shirone` and the published package name so
+// `pnpm ${PACKAGE_NAME} init` works alongside `npx shirone init`.
 // No `./` prefix: npm's publisher normalises a leading `./` away anyway and
 // logs a misleading "bin[...] was invalid and removed" warning for it, so
 // write the already-normalised form and stay warning-free.
-const bin = { shirones: "bin/cli.mjs" };
-if (PACKAGE_NAME !== "shirones") bin[PACKAGE_NAME] = "bin/cli.mjs";
+const bin = { shirone: "bin/cli.mjs" };
+if (PACKAGE_NAME !== "shirone") bin[PACKAGE_NAME] = "bin/cli.mjs";
 
 // Pin the published package to the pnpm that built and validated it. The CLI
 // does not invoke an older pnpm directly: it routes this pin through Corepack,

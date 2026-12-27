@@ -10,10 +10,10 @@ from upstream at build time, so the theme has exactly one source of truth.
 project layout, configuration, content, component overrides, the CLI and
 troubleshooting.
 
-The published package is `shirones`. From an empty folder:
+The published package is `shirone`. From an empty folder:
 
 ```sh
-npx shirones init   # scaffolds config, content, assets and installs everything
+npx shirone init   # scaffolds config, content, assets and installs everything
 pnpm dev
 ```
 
@@ -28,7 +28,7 @@ inside the tarball as the package README.
 
 ```text
 LyraVoid/Shirone (theme + src/integration/)
-        │  git clone --branch $SHIRONES_UPSTREAM_REF
+        │  git clone --branch $SHIRONE_UPSTREAM_REF
         ▼
    workspace/                     synced checkout
         │
@@ -77,11 +77,11 @@ most often can be overridden with an env var (full list in
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `SHIRONES_UPSTREAM_REPO` | `https://github.com/LyraVoid/Shirone.git` | Theme repository |
-| `SHIRONES_UPSTREAM_REF` | `main` | Branch/tag to package |
-| `SHIRONES_PACKAGE_NAME` | `shirones` | Published package name |
-| `SHIRONES_VALIDATE_BUILD` | `1` | Set to `0` to skip both Astro phases (lifecycle/init checks still run) |
-| `SHIRONES_VALIDATE_SKIP_PRODUCTION_BUILD` | `0` | Set to `1` to skip the static build but keep the `astro dev` smoke test |
+| `SHIRONE_UPSTREAM_REPO` | `https://github.com/LyraVoid/Shirone.git` | Theme repository |
+| `SHIRONE_UPSTREAM_REF` | `main` | Branch/tag to package |
+| `SHIRONE_PACKAGE_NAME` | `shirone` | Published package name |
+| `SHIRONE_VALIDATE_BUILD` | `1` | Set to `0` to skip both Astro phases (lifecycle/init checks still run) |
+| `SHIRONE_VALIDATE_SKIP_PRODUCTION_BUILD` | `0` | Set to `1` to skip the static build but keep the `astro dev` smoke test |
 
 ## Publishing
 

@@ -50,7 +50,7 @@ my-blog/
 │   ├── content.config.ts   # inline collection schemas (postSchema, momentSchema, specSchema)
 │   ├── components/         # drop a file here to override a theme component
 │   └── layouts/            # …same for layouts
-├── shirones/
+├── shirone/
 │   ├── config/             # typed site configuration
 │   │   └── data/           # friends, projects, skills, timeline, …
 │   └── content/            # posts, moments, about
@@ -60,11 +60,11 @@ my-blog/
 
 ## Configuration
 
-Every module under `shirones/config/` shadows the theme's default of the same
+Every module under `shirone/config/` shadows the theme's default of the same
 name and keeps full TypeScript types:
 
 ```ts
-// shirones/config/siteConfig.ts
+// shirone/config/siteConfig.ts
 import type { SiteConfig } from "@/types/config";
 
 export const siteConfig: SiteConfig = {
@@ -89,7 +89,7 @@ src/layouts/Layout.astro                   ← replaces the theme's Layout
 Or wire it explicitly in `astro.config.mjs`:
 
 ```js
-shirones({
+shirone({
   components: {
     "atoms/blog/PostCard": "./src/components/MyPostCard.astro",
   },
@@ -121,9 +121,9 @@ content counts, theme inventory and actionable drift details.
 
 The theme only *adds* what is missing during an update; anything you wrote is
 kept. `--force` is different by design: it replaces the template trees under
-`shirones/` and `public/`, then replaces the project-level scaffold files. Before
+`shirone/` and `public/`, then replaces the project-level scaffold files. Before
 anything is replaced, the previous files and directories are moved to
-`.shirones-backup/`, so you can recover custom posts, config, assets or root
+`.shirone-backup/`, so you can recover custom posts, config, assets or root
 files from that directory.
 
 ## Anime live providers in package mode
@@ -137,16 +137,16 @@ user project's `public/` directory.
 
 ## Importing from the package
 
-Only import from the documented entry points (`shirones`,
-`shirones/collections`, `shirones/types/*`). Deep `shirones/src/...` paths are
+Only import from the documented entry points (`shirone`,
+`shirone/collections`, `shirone/types/*`). Deep `shirone/src/...` paths are
 internal implementation detail and may move between releases; mirror the
 theme's structure in your own `src/` tree instead.
 
 ## Options
 
 ```js
-shirones({
-  paths: { root: "shirones" },     // content/config directory
+shirone({
+  paths: { root: "shirone" },     // content/config directory
   components: {},                  // explicit override map
   fonts: { subset: true },         // build-time font subsetting
   pagefind: true,                  // search index after build

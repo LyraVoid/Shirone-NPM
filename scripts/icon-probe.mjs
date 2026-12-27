@@ -15,17 +15,17 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 /** Where the probe page is written, relative to the project root. */
-export const ICON_PROBE_FILE = "src/pages/shirones-icon-probe.astro";
+export const ICON_PROBE_FILE = "src/pages/shirone-icon-probe.astro";
 /** Where the dev server serves it (the theme sets `trailingSlash: "always"`). */
-export const ICON_PROBE_ROUTE = "/shirones-icon-probe/";
+export const ICON_PROBE_ROUTE = "/shirone-icon-probe/";
 /** Where `astro build` writes it, relative to the output directory. */
-export const ICON_PROBE_OUTPUT = "shirones-icon-probe/index.html";
+export const ICON_PROBE_OUTPUT = "shirone-icon-probe/index.html";
 
 /** The icon set the probe draws from; the largest one the theme bundles. */
 export const ICON_PROBE_PREFIX = "material-symbols";
 
 /** A name that is in no icon set. It must cost a warning, not the build. */
-const UNKNOWN_NAME = "shirones-probe-no-such-icon";
+const UNKNOWN_NAME = "shirone-probe-no-such-icon";
 
 /**
  * Whether the packaged theme serves icons from the virtual module.

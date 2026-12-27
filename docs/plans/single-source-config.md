@@ -12,7 +12,7 @@ duplication the check exists to police.
 > was written; its status line said otherwise. The remaining Recommendation 3 —
 > source mode runs the integration too — is now implemented in
 > `LyraVoid/Shirone` branch `feat/source-mode-integration`: the repo's
-> `astro.config.mjs` is `integrations: [shirones()]`, and this repo's validate
+> `astro.config.mjs` is `integrations: [shirone()]`, and this repo's validate
 > check was rewritten from config-parity to config-ownership (see
 > `docs/troubleshooting.md#config-ownership`). One premise of Q3 below turned
 > out to be wrong: Astro 7 ships Vite 8, which has no `build.esbuild` key, so
@@ -116,7 +116,7 @@ seven modules from it (`expressiveCodeConfig`, `fontConfig`, `musicConfig`,
 the package: `PACKAGE_SRC_EXCLUDES` is `{"content", "integration"}`, so
 `src/config/` is copied into `dist/src/config/` verbatim
 (`build-package.mjs:156-158`), and `prepare-templates.mjs:136-141` copies it
-into the user's `shirones/config/` with import rewriting. Both consumers can
+into the user's `shirone/config/` with import rewriting. Both consumers can
 therefore reach it with no pipeline change.
 
 Two consequences of that copy worth knowing before writing the module:
@@ -368,7 +368,7 @@ Existing gates, in the order they run:
 | Theme typecheck | `pnpm astro check` | `as never` casts still cover the same holes; **expect 0 errors, 265 files** (baseline at `831707e`) |
 | Theme lint | `pnpm biome check` | formatting of the new module |
 | Pipeline | `pnpm templates && pnpm build` | `src/config/integrationsConfig.ts` is copied into `dist/src/config/` and does not break the esbuild bundle |
-| **Config parity** | `pnpm validate` (`SHIRONES_VALIDATE_BUILD=0` to iterate) | the new `3990d1d` check: config keys, `vite` sub-keys, integration list all still match. **This check should get *stricter*, not looser** — after the refactor, shrinking `PACKAGE_ONLY_KEYS` is the measurable improvement. |
+| **Config parity** | `pnpm validate` (`SHIRONE_VALIDATE_BUILD=0` to iterate) | the new `3990d1d` check: config keys, `vite` sub-keys, integration list all still match. **This check should get *stricter*, not looser** — after the refactor, shrinking `PACKAGE_ONLY_KEYS` is the measurable improvement. |
 | Dev smoke test | `pnpm validate` in **full** mode | `/_image` still answers 200 in dev; the module graph crawls clean |
 | Site diff | the procedure in `shirone`'s `docs/packaging-contract.md:121-134` | every route same status on both builds; identical `data-*` / tag / script sets; no *new* missing CSS classes vs the source build's own missing set |
 
@@ -390,8 +390,8 @@ pairing rule in §4 executable rather than a comment.
 | --- | --- | --- |
 | `docs/npm-package-mode.md` | shirone | "Things to keep in sync" (line 100) must gain the config entries — and then, once this lands, most of them come *out* because they no longer need syncing. Add a paragraph on `src/config/integrationsConfig.ts`. |
 | `docs/packaging-contract.md` | shirone | "Adding things" table (line 102): a new row for "an integration option" → "nothing, if it lives in `integrationsConfig.ts`". |
-| `docs/pipeline.md` | shirones | §3 step 1 currently describes the parity check as catching drift; add that the drift it catches is now structurally impossible for shared keys. |
-| `docs/troubleshooting.md` | shirones | The `### Config parity` section added in `3990d1d` lists D1/D2/D3 as open. Update or close them. |
+| `docs/pipeline.md` | shirone | §3 step 1 currently describes the parity check as catching drift; add that the drift it catches is now structurally impossible for shared keys. |
+| `docs/troubleshooting.md` | shirone | The `### Config parity` section added in `3990d1d` lists D1/D2/D3 as open. Update or close them. |
 
 ---
 

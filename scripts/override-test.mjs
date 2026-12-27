@@ -1,21 +1,21 @@
 #!/usr/bin/env node
 /**
- * Full override-coverage test for the shirones package.
+ * Full override-coverage test for the shirone package.
  *
  * Proves the theme's override system end-to-end, the way a user hits it:
  *
- *     pnpm add <shirones tarball>
- *     ./node_modules/.bin/shirones init        (equivalent to `npx shirones init`)
+ *     pnpm add <shirone tarball>
+ *     ./node_modules/.bin/shirone init        (equivalent to `npx shirone init`)
  *     pnpm build                                (baseline, no overrides)
- *     … drop overrides into shirones/config, src/components, src/layouts …
+ *     … drop overrides into shirone/config, src/components, src/layouts …
  *     pnpm build                                (every override must win)
  *
  * Coverage, all asserted:
- *   1. config  — every `shirones/config/*.ts` module loads from the user's
+ *   1. config  — every `shirone/config/*.ts` module loads from the user's
  *                copy (each carries an injected `__OVRMARK__` export, grepped
  *                in the built JS); `siteConfig.title` / `profileConfig.name`
  *                are rewritten to visible "OVR …" strings and must render.
- *   2. data    — all 8 `shirones/config/data/*.ts` modules get an injected
+ *   2. data    — all 8 `shirone/config/data/*.ts` modules get an injected
  *                "OVR … MARKER" entry that must render on its page.
  *   3. components/layouts — every `.astro`/`.svelte` under the package's
  *                `src/components` + `src/layouts` is mirrored into the user
@@ -29,11 +29,11 @@
  *   5. no `localhost:4321` may leak into the built site (canonical-URL fix).
  *
  * Env:
- *   SHIRONES_UPSTREAM_REPO / SHIRONES_UPSTREAM_REF — theme to package (see
+ *   SHIRONE_UPSTREAM_REPO / SHIRONE_UPSTREAM_REF — theme to package (see
  *       scripts/config.mjs; default upstream main).
- *   SHIRONES_OVERTEST_SKIP_BUILD=1 — reuse an already-built `dist/` instead of
+ *   SHIRONE_OVERTEST_SKIP_BUILD=1 — reuse an already-built `dist/` instead of
  *       re-running templates → build.
- *   SHIRONES_PM — package manager (default `pnpm`).
+ *   SHIRONE_PM — package manager (default `pnpm`).
  *
  * Exit code 0 only when every assertion passes. A failure leaves the throwaway
  * project under `<repo>/.override-test/` for inspection.
@@ -48,7 +48,7 @@ import { PACKAGE_NAME, CONTENT_ROOT } from "./config.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST_DIR = join(ROOT, "dist");
 const TEST_DIR = join(ROOT, ".override-test");
-const PM = process.env.SHIRONES_PM ?? "pnpm";
+const PM = process.env.SHIRONE_PM ?? "pnpm";
 
 const failures = [];
 function check(ok, message) {
@@ -115,7 +115,7 @@ function grepUnique(dir, regex) {
 }
 
 // ── 0. package the theme ────────────────────────────────────────────────────
-if (process.env.SHIRONES_OVERTEST_SKIP_BUILD !== "1") {
+if (process.env.SHIRONE_OVERTEST_SKIP_BUILD !== "1") {
 	runNode("prepare-templates.mjs");
 	runNode("build-package.mjs");
 }
@@ -151,7 +151,7 @@ writeFileSync(
 	join(TEST_DIR, "package.json"),
 	`${JSON.stringify(
 		{
-			name: "shirones-override-test",
+			name: "shirone-override-test",
 			version: "0.0.0",
 			private: true,
 			type: "module",
@@ -174,8 +174,8 @@ writeFileSync(join(TEST_DIR, ".npmrc"), "auto-install-peers=true\n", "utf8");
 
 run(PM, ["install"], TEST_DIR);
 
-// `npx shirones init` resolves the local bin and runs it directly; invoke the
-// bin the same way. (`pnpm exec shirones init` currently trips pnpm 11's
+// `npx shirone init` resolves the local bin and runs it directly; invoke the
+// bin the same way. (`pnpm exec shirone init` currently trips pnpm 11's
 // ignored-builds pre-check on a bare install — see the pnpm-11 caveat below.)
 const bin = join(TEST_DIR, "node_modules", ".bin", PACKAGE_NAME);
 if (!existsSync(bin)) {
@@ -201,7 +201,7 @@ const markerOf = (rel) =>
 	rel.replace(/[\\/]/g, "-").replace(/\.(astro|svelte|ts|js|mts|mjs|cjs)$/i, "");
 
 // 3a. config modules — append `__OVRMARK__`, rewrite visible fields.
-const configDir = join(TEST_DIR, "shirones", "config");
+const configDir = join(TEST_DIR, "shirone", "config");
 for (const name of readdirSync(configDir).filter((f) => f.endsWith(".ts"))) {
 	const file = join(configDir, name);
 	let src = readFileSync(file, "utf8");
@@ -217,7 +217,7 @@ for (const name of readdirSync(configDir).filter((f) => f.endsWith(".ts"))) {
 }
 
 // 3b. data modules — insert one "OVR … MARKER" entry per array.
-const dataDir = join(TEST_DIR, "shirones", "config", "data");
+const dataDir = join(TEST_DIR, "shirone", "config", "data");
 const ENTRIES = {
 	"friends.ts": '{ id: 9999, title: "OVR FRIEND MARKER", imgurl: "https://example.com/ovr.png", desc: "OVR friend override marker", siteurl: "https://ovr.example.com", tags: ["OVRTEST"] }',
 	"projects.ts": '{ key: "ovr-project", title: "OVR PROJECT MARKER", summary: "OVR project override marker", category: "theme", phase: "building", technologies: ["OVR"], icon: "material-symbols:circle-outline", cover: "/assets/projects/shirone.webp", coverAlt: "OVR", featured: true, repository: "https://ovr.example.com", year: "2026" }',
@@ -289,7 +289,7 @@ run(PM, ["build"], TEST_DIR);
 const dist = join(TEST_DIR, "dist");
 
 // 4a. config — the integration loads some modules itself (Node-side, cached
-//     into `.shirones/loaded/`); those must carry the user's CFG marker. The
+//     into `.shirone/loaded/`); those must carry the user's CFG marker. The
 //     rest are imported by pages through the Vite overlay (the same Case-0
 //     path the component markers prove). Visible fields must render.
 {
@@ -311,7 +311,7 @@ const dist = join(TEST_DIR, "dist");
 			),
 		),
 	];
-	const manifest = grepUnique(join(TEST_DIR, ".shirones", "loaded"), /(CFG_[A-Za-z0-9]+)/);
+	const manifest = grepUnique(join(TEST_DIR, ".shirone", "loaded"), /(CFG_[A-Za-z0-9]+)/);
 	const missing = LOADED_CONFIG.filter((m) => !manifest.has(`CFG_${m}`));
 	// The expected count comes from the built template, not from
 	// `manifest.json`. `manifest.counts.config` counts the theme's

@@ -15,13 +15,13 @@ const WORKSPACE_DIR = resolve("workspace");
  */
 
 export const UPSTREAM_REPO =
-	process.env.SHIRONES_UPSTREAM_REPO ?? "https://github.com/LyraVoid/Shirone.git";
+	process.env.SHIRONE_UPSTREAM_REPO ?? "https://github.com/LyraVoid/Shirone.git";
 
 /** Branch or tag of the upstream theme to package. */
-export const UPSTREAM_REF = process.env.SHIRONES_UPSTREAM_REF ?? "main";
+export const UPSTREAM_REF = process.env.SHIRONE_UPSTREAM_REF ?? "main";
 
 /** Published npm package name. */
-export const PACKAGE_NAME = process.env.SHIRONES_PACKAGE_NAME ?? "shirones";
+export const PACKAGE_NAME = process.env.SHIRONE_PACKAGE_NAME ?? "shirone";
 
 /**
  * Version to publish. Decided by `scripts/resolve-version.mjs` (patch bump of
@@ -31,7 +31,7 @@ export const PACKAGE_NAME = process.env.SHIRONES_PACKAGE_NAME ?? "shirones";
  * version, which describes the source tree and has nothing to do with the
  * package's release line.
  */
-export const PACKAGE_VERSION = process.env.SHIRONES_PACKAGE_VERSION?.trim() || null;
+export const PACKAGE_VERSION = process.env.SHIRONE_PACKAGE_VERSION?.trim() || null;
 
 /**
  * Repository the package is published from. npm provenance cross-checks this
@@ -39,11 +39,11 @@ export const PACKAGE_VERSION = process.env.SHIRONES_PACKAGE_VERSION?.trim() || n
  * not the upstream theme.
  */
 export const PACKAGE_REPOSITORY =
-	process.env.SHIRONES_PACKAGE_REPOSITORY ??
+	process.env.SHIRONE_PACKAGE_REPOSITORY ??
 	`https://github.com/${process.env.GITHUB_REPOSITORY ?? "LyraVoid/Shirone-NPM"}`;
 
 /** Author recorded in the published package.json. */
-export const PACKAGE_AUTHOR = process.env.SHIRONES_PACKAGE_AUTHOR ?? "LyraVoid";
+export const PACKAGE_AUTHOR = process.env.SHIRONE_PACKAGE_AUTHOR ?? "LyraVoid";
 
 /**
  * Landing page shown on npm.
@@ -54,15 +54,15 @@ export const PACKAGE_AUTHOR = process.env.SHIRONES_PACKAGE_AUTHOR ?? "LyraVoid";
  * link, so it should send users to the docs, not to build scripts.
  */
 export const PACKAGE_HOMEPAGE =
-	process.env.SHIRONES_PACKAGE_HOMEPAGE ??
+	process.env.SHIRONE_PACKAGE_HOMEPAGE ??
 	"https://github.com/LyraVoid/Shirone-NPM/wiki";
 
 /**
  * Directory name used inside the *user's* project for content and config.
- * Fixed to `shirones` regardless of the published package name, so projects
+ * Fixed to `shirone` regardless of the published package name, so projects
  * scaffolded with the test package keep working after switching to the real one.
  */
-export const CONTENT_ROOT = "shirones";
+export const CONTENT_ROOT = "shirone";
 
 /**
  * Top-level `src/` directories excluded from the published package. The

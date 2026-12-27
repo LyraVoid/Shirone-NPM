@@ -290,7 +290,7 @@ export function checkIconPipeline(source) {
 	const { body: pluginsBody, reason: pluginsReason } =
 		extractPluginsBody(pluginSource);
 	if (pluginsReason) problems.push(pluginsReason);
-	else if (!/shironesIconRegeneration\s*\(/.test(pluginsBody)) {
+	else if (!/shironeIconRegeneration\s*\(/.test(pluginsBody)) {
 		problems.push(
 			"the icon regeneration plugin is never registered in `vite.plugins[]`",
 		);

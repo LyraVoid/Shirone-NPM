@@ -19,7 +19,7 @@ test("rewrites config imports and the anime snapshot path", () => {
 		[
 			'import { tracks } from "./data/music.ts";',
 			'import type { Font } from "@/types/font.ts";',
-			'const cache = "shirones/config/data/anime-snapshots";',
+			'const cache = "shirone/config/data/anime-snapshots";',
 		].join("\n"),
 	);
 });
@@ -47,6 +47,6 @@ test("rewrites the two supported Markdown project paths", () => {
 			"[config](/src/config)\nsrc/content/snippets/example.md",
 			CONTENT_REWRITES,
 		),
-		"[config](/shirones/config)\nshirones/content/snippets/example.md",
+		"[config](/shirone/config)\nshirone/content/snippets/example.md",
 	);
 });

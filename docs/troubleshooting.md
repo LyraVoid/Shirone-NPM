@@ -15,7 +15,7 @@ does nothing looks exactly like a release that worked.)
 `repository.url` in the published `package.json` must point at
 `LyraVoid/Shirone-NPM` — the repository whose workflow signs the release — not at the
 theme. `scripts/config.mjs` derives it from `GITHUB_REPOSITORY`; overriding
-`SHIRONES_PACKAGE_REPOSITORY` with the theme URL breaks it.
+`SHIRONE_PACKAGE_REPOSITORY` with the theme URL breaks it.
 
 **A freshly published version is "not found" moments later.**
 Large tarballs take a few minutes to propagate through the npm CDN. Wait rather
@@ -50,12 +50,12 @@ runtime provider files.
 
 **`ERR_PNPM_IGNORED_BUILDS` on `pnpm add`.**
 Expected and harmless. pnpm 11 requires build scripts to be approved, and only
-honours the `allowBuilds` list in `pnpm-workspace.yaml`. `shirones init` writes
+honours the `allowBuilds` list in `pnpm-workspace.yaml`. `shirone init` writes
 that file.
 
-**`pnpm shirones init` refuses to start.**
+**`pnpm shirone init` refuses to start.**
 Same cause: with unapproved build scripts pending, `pnpm exec` / `pnpm <cli>`
-will not run. Use `npx shirones init` (or `./node_modules/.bin/shirones init`).
+will not run. Use `npx shirone init` (or `./node_modules/.bin/shirone init`).
 
 **pnpm refuses to install the version that was just published.**
 Recent pnpm releases can enforce a non-zero `minimumReleaseAge` and refuse a
@@ -123,39 +123,39 @@ is documented for them.
 **The theme does not apply at all — a stock Astro welcome page renders.**
 `init` used to leave an existing `astro.config.mjs` untouched. Fixed in 0.0.8:
 `ensureAstroConfig()` checks all five config extensions, skips if the file
-already mentions the package, otherwise moves it into `.shirones-backup/` and
+already mentions the package, otherwise moves it into `.shirone-backup/` and
 writes the template. `clearStarterFiles()` does the same for the five starter
 files, and only treats a `.astro` file as a starter if it actually contains the
 welcome markup.
 
 **`init --force` replaced my content.** This flag intentionally re-scaffolds
-from the installed template. Before replacing `shirones/`, `public/`, or a
+from the installed template. Before replacing `shirone/`, `public/`, or a
 project-level scaffold file, the CLI moves the previous copy into
-`.shirones-backup/`. Use plain `init` to report drift or `init --update` to add
+`.shirone-backup/`. Use plain `init` to report drift or `init --update` to add
 missing files without replacing existing content.
 
 ## Upgrading the theme
 
 **`defineCollections is not a function` after upgrading.** Breaking change: the
-`shirones/collections` one-liner is gone, because Astro's typegen cannot
+`shirone/collections` one-liner is gone, because Astro's typegen cannot
 introspect a schema hidden behind a function call — it needs `defineCollection`
 with the schema inline. `init --force` rewrites `src/content.config.ts` for you;
 to migrate by hand, replace
 
 ```ts
-import { defineCollections } from "shirones/collections";
+import { defineCollections } from "shirone/collections";
 export const collections = defineCollections();
 ```
 
 with one `defineCollection` per collection, importing `postSchema`,
 `momentSchema` and `specSchema` (and `seriesSchema` once the series feature
-ships) from `shirones/collections`. Keep the `glob({ base })` paths pointing at
-`./shirones/content/…` — see the next entry.
+ships) from `shirone/collections`. Keep the `glob({ base })` paths pointing at
+`./shirone/content/…` — see the next entry.
 
 **`[glob-loader] The base directory "…" does not exist.`** The collection's
 `base` does not match where the content actually is. In a package-mode project
-content lives under `shirones/content/`, so the bases must read
-`./shirones/content/posts` and so on — not `./src/content/posts`, which is the
+content lives under `shirone/content/`, so the bases must read
+`./shirone/content/posts` and so on — not `./src/content/posts`, which is the
 *theme repository's* own layout. This is a warning, not an error: Astro logs it
 and builds the site with that collection silently empty, which is why
 `validate.mjs` now asserts that every base in the scaffolded
@@ -285,7 +285,7 @@ upstream integration revision used for the failing build put `noExternal` under
 idempotent correction to the generated `workspace/` copy before bundling, and
 `scripts/upstream-patches.test.mjs` covers both the misplaced and already-fixed
 upstream shapes. Run `pnpm test:upstream-patches`, then
-`pnpm templates && pnpm build && SHIRONES_VALIDATE_SKIP_PRODUCTION_BUILD=1 pnpm validate` when
+`pnpm templates && pnpm build && SHIRONE_VALIDATE_SKIP_PRODUCTION_BUILD=1 pnpm validate` when
 the static build alone exceeds local resources. Select `validate-and-publish`
 or `validate-only` for full release validation; `publish-only` intentionally
 skips these checks. Do not add theme source to this
@@ -303,7 +303,7 @@ Three gaps stacked up:
    pseudo path instead of `null`, which made the fallback resolver stand down.
    Fixed in the theme (`isGenuineResolution` in `fallback-resolver.ts`).
 2. The old Build & Publish workflow ran `validate` with
-   `SHIRONES_VALIDATE_BUILD=0`, so `astro dev` never started anywhere in CI.
+   `SHIRONE_VALIDATE_BUILD=0`, so `astro dev` never started anywhere in CI.
    Both current validation modes run the full mode; select `validate-and-publish`
    or `validate-only` when that gate is required. `publish-only` deliberately
    omits it.
@@ -331,7 +331,7 @@ If a user reports "dev is broken but the deployed site works", reproduce with
 
 **`validate` fails with "astro.config.mjs owns config keys it must not".**
 The theme runs the integration in every mode now, so `astro.config.mjs` must
-stay a delegation (`integrations: [shirones()]` and nothing else). A key set
+stay a delegation (`integrations: [shirone()]` and nothing else). A key set
 there applies only to the repo's own site and silently drifts away from what
 npm users get. Move option values to the theme's
 `src/config/integrationsConfig.ts` and wiring to
@@ -339,9 +339,9 @@ npm users get. Move option values to the theme's
 today), gate it on `paths.isThemeRepo` inside the integration instead of putting
 it back into the config file.
 
-**`validate` fails with "astro.config.mjs does not delegate to shirones()".**
+**`validate` fails with "astro.config.mjs does not delegate to shirone()".**
 Someone removed or renamed the integration call; source mode would boot with
-no theme config at all. Restore `integrations: [shirones()]`.
+no theme config at all. Restore `integrations: [shirone()]`.
 
 **`validate` fails with "the integration's updateConfig() no longer sets …".**
 With a single config entry point, one of the keys every mode needs

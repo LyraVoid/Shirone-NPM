@@ -40,7 +40,7 @@ export async function importTypeScript(entry, scratchRoot) {
 	// most are exactly the ones that never reach that call.
 	armCleanup();
 	const parent = resolve(scratchRoot);
-	const outDir = await mkdtemp(join(parent, ".shirones-ts-"));
+	const outDir = await mkdtemp(join(parent, ".shirone-ts-"));
 	created.add(outDir);
 	const outfile = join(outDir, `${basename(entry, ".ts")}.mjs`);
 	await build({

@@ -15,7 +15,7 @@ Whenever the theme gets updates, the whole release is:
 
 Before relying on the default mode, make sure the relevant theme-side CI
 has run. `Shirone CI` also has a parallel cross-repository job that tests the
-`shirones` JavaScript contracts against the checked-out theme revision, but it
+`shirone` JavaScript contracts against the checked-out theme revision, but it
 does not build or install the npm tarball; use `validate-and-publish` when the
 full package-mode checks must gate this release.
 
@@ -45,7 +45,7 @@ exist so the pipeline is not hard-wired to one branch or one package name.
 | **Use workflow from** | `main` | GitHub's own field, not ours: *which branch's copy of `publish.yml` to run*. Change it only to test an edit to the workflow file on a branch before merging it. |
 | **Upstream branch/tag of the theme to package** | `main` | Cutting a release from a different theme branch, or packaging a tag (`v1.2.0`) for a reproducible build. |
 | **Clone URL of the theme repository** | `https://github.com/LyraVoid/Shirone.git` | Packaging a fork, or a rename of the theme repository. Must be a public clone URL — the job checks out with no credentials. |
-| **npm package name to publish** | `shirones` | Publishing under a scoped scratch name (for example `@you/shirones-experiment`) while experimenting. The switch away from the `shirones-test` trial package was exactly this field. |
+| **npm package name to publish** | `shirone` | Publishing under a scoped scratch name (for example `@you/shirone-experiment`) while experimenting. The switch away from the `shirone-test` trial package was exactly this field. |
 | **Mode** | `publish-only` | `publish-only` (default) builds, uploads, and publishes without running the test suites, packed-package validation, or override suite. `validate-and-publish` runs all checks (unit tests, icon contract, real packed-tarball lifecycle/dev smoke test, and override suite) before publishing. `validate-only` runs the same build and checks, uploads the artifact for 14 days on success, and skips the publish job. This replaces the old `dry-run` checkbox; choose `validate-only` for a non-publishing rehearsal. |
 
 ## Where the version comes from
@@ -75,12 +75,12 @@ with required reviewers in repository settings.
 
 ## Package naming
 
-The production package is `shirones`, the default in `scripts/config.mjs` and
+The production package is `shirone`, the default in `scripts/config.mjs` and
 the `env:` block of `.github/workflows/publish.yml`. During development the
-pipeline published as `shirones-test` while npm permissions for the real name
+pipeline published as `shirone-test` while npm permissions for the real name
 were still being arranged; the switch was exactly the `PACKAGE_NAME` default,
 and needs no further code. To publish under a different name, type it in the
-dispatch form — no commit required, and the `CONTENT_ROOT` stays `shirones`
+dispatch form — no commit required, and the `CONTENT_ROOT` stays `shirone`
 regardless, so projects scaffolded under a scratch name keep working after the
 switch back.
 
@@ -88,12 +88,12 @@ The first production releases are already published; future blank version inputs
 continue from the highest stable version currently visible on npm. Set the
 version input explicitly for a minor, major or prerelease release.
 
-The user-facing directory is **not** renamed: `CONTENT_ROOT` stays `shirones`
+The user-facing directory is **not** renamed: `CONTENT_ROOT` stays `shirone`
 in both packages, so a blog scaffolded with the test package keeps working
 after switching.
 
 Before a production publish, confirm the npm token in `NPM_TOKEN` has publish
-rights on the `shirones` name. The package inherits its Node.js engine floor
+rights on the `shirone` name. The package inherits its Node.js engine floor
 from the selected upstream ref (currently `>=26.13.0`; older refs without an
 engine declaration retain the `>=22.12.0` fallback). The workflow runs on the
 current Node LTS.
@@ -118,10 +118,10 @@ pnpm version:next              # what the next version would be, without publish
 ```
 
 A local `pnpm all` stamps `0.0.0` into the package, because the resolver only
-runs in CI. Export `SHIRONES_PACKAGE_VERSION` to pin it.
+runs in CI. Export `SHIRONE_PACKAGE_VERSION` to pin it.
 
 Override anything with the env vars in [pipeline.md](./pipeline.md#configuration):
 
 ```bash
-SHIRONES_UPSTREAM_REF=main SHIRONES_PACKAGE_NAME=shirones pnpm all
+SHIRONE_UPSTREAM_REF=main SHIRONE_PACKAGE_NAME=shirone pnpm all
 ```

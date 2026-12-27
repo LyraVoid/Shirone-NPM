@@ -3,9 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Build & publish pipeline for the shirones npm package",
+  "description": "Build & publish pipeline for the shirone npm package",
   "scripts": {
-    "all": "pnpm test:version && pnpm test:config && pnpm test:templates && pnpm test:collections && pnpm test:upstream-patches && pnpm templates && pnpm test:icons && pnpm build && pnpm validate && SHIRONES_OVERTEST_SKIP_BUILD=1 pnpm override-test",
+    "all": "pnpm test:version && pnpm test:config && pnpm test:templates && pnpm test:collections && pnpm test:upstream-patches && pnpm templates && pnpm test:icons && pnpm build && pnpm validate && SHIRONE_OVERTEST_SKIP_BUILD=1 pnpm override-test",
     "build": "node scripts/build-package.mjs",
     "override-test": "node scripts/override-test.mjs",
     "templates": "node scripts/prepare-templates.mjs",

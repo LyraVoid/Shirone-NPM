@@ -20,11 +20,11 @@ Full path for `validate-and-publish` and `validate-only` (the default
 `publish-only` mode omits test/validation steps):
 
 ```text
-LyraVoid/Shirone @ $SHIRONES_UPSTREAM_REF
+LyraVoid/Shirone @ $SHIRONE_UPSTREAM_REF
         │
         ├─ validation modes only: test:version, test:templates, test:collections, test:upstream-patches
         ├─ resolve version
-        ├─ templates → workspace/ + dist/template/  sync checkout; what `shirones init` copies
+        ├─ templates → workspace/ + dist/template/  sync checkout; what `shirone init` copies
         ├─ validation modes only: test:icons → synced workspace icon plugin + alias contract
         ├─ build → dist/ + manifest.json            integration + src/ + package.json
         ├─ validation modes only: validate + override-test (parallel)
@@ -35,18 +35,18 @@ LyraVoid/Shirone @ $SHIRONES_UPSTREAM_REF
 ## 0. `pnpm version:next` — `scripts/resolve-version.mjs`
 
 Decides which version this release publishes and exports it as
-`SHIRONES_PACKAGE_VERSION` for the steps that follow. Explicit request wins;
+`SHIRONE_PACKAGE_VERSION` for the steps that follow. Explicit request wins;
 otherwise the highest *release* on npm is patch-bumped (prereleases are ignored
 when picking the base); a package name with no published versions seeds `0.0.0`.
 A version that already exists on npm aborts the run.
 
 It is not part of `pnpm all` — a local run stamps `0.0.0` unless
-`SHIRONES_PACKAGE_VERSION` is exported.
+`SHIRONE_PACKAGE_VERSION` is exported.
 
 ## 1. `pnpm templates` — `scripts/prepare-templates.mjs`
 
-First syncs upstream: `git clone --depth 1 --branch $SHIRONES_UPSTREAM_REF
-$SHIRONES_UPSTREAM_REPO`, then copies the checkout into `workspace/` and
+First syncs upstream: `git clone --depth 1 --branch $SHIRONE_UPSTREAM_REF
+$SHIRONE_UPSTREAM_REPO`, then copies the checkout into `workspace/` and
 records the resolved commit in `workspace/.synced-sha` so the run summary can
 state exactly what was packaged.
 
@@ -54,15 +54,15 @@ This repository stores **no theme source**. If `workspace/` exists it is
 removed first — there is no incremental mode, and stale state is never a
 possible explanation for a bad build.
 
-Then it produces the tree that `shirones init` copies into a fresh project:
+Then it produces the tree that `shirone init` copies into a fresh project:
 
 ```text
 dist/template/
-├── astro.config.mjs           minimal config: integrations: [shirones()]
+├── astro.config.mjs           minimal config: integrations: [shirone()]
 ├── src/content.config.ts      inline collection schemas (postSchema, momentSchema, specSchema)
-├── shirones/config/           the theme's src/config/*.ts, verbatim TS
-├── shirones/config/data/      the theme's src/data/*.ts
-├── shirones/content/          the example posts and other collections
+├── shirone/config/           the theme's src/config/*.ts, verbatim TS
+├── shirone/config/data/      the theme's src/data/*.ts
+├── shirone/content/          the example posts and other collections
 └── public/                    favicons, static assets, and generated Moments thumbnails
 ```
 
@@ -71,7 +71,7 @@ Before `public/` is copied, the pipeline runs the upstream Moments thumbnail
  users do not receive the upstream build scripts, while the generated pages
  reference the 192, 384, and 640 pixel WebP variants at runtime.
 
-`shirones/content/` is a plain recursive copy of the theme's `src/content/`
+`shirone/content/` is a plain recursive copy of the theme's `src/content/`
 (§3), so a new collection's *directory* ships with no pipeline change. Neither
 does its *declaration*: §5 reads the theme's
 `src/integration/collections.manifest.json` (key, glob pattern, schema export
@@ -105,7 +105,7 @@ import { musicTracks } from "../data/music.ts";
 import type { FontConfig } from "../types/fontConfig.ts";
 ```
 
-In the user's project that same file sits at `shirones/config/musicConfig.ts`,
+In the user's project that same file sits at `shirone/config/musicConfig.ts`,
 where `../data/` and `../types/` point at nothing. So:
 
 | Original | Rewritten to | Why |
@@ -119,8 +119,8 @@ resolves paths against the *project* root, not the package:
 
 | Original (in an article) | Rewritten to | Why |
 | --- | --- | --- |
-| `@[code-tree …](/src/config)` | `@[code-tree …](/shirones/config)` | code-tree scans a real directory; the config is scaffolded there |
-| `@include: src/content/snippets/…` | `@include: shirones/content/snippets/…` | remark-includes resolves from `process.cwd()`, and snippets are scaffolded to `shirones/content/snippets/` |
+| `@[code-tree …](/src/config)` | `@[code-tree …](/shirone/config)` | code-tree scans a real directory; the config is scaffolded there |
+| `@include: src/content/snippets/…` | `@include: shirone/content/snippets/…` | remark-includes resolves from `process.cwd()`, and snippets are scaffolded to `shirone/content/snippets/` |
 
 Configs stay **TypeScript**, importing their types from the package, so users
 keep full autocomplete and the field set matches the theme exactly.
@@ -159,7 +159,7 @@ Assembles `dist/`:
   set (`content`, `integration`) — upstream adding a directory needs no
   pipeline change.
 - Writes the published `package.json`: name from `PACKAGE_NAME`, release version
-  from `SHIRONES_PACKAGE_VERSION`, the exact `packageManager` version used by
+  from `SHIRONE_PACKAGE_VERSION`, the exact `packageManager` version used by
   the builder, `exports` map, `bin` for the CLI, and the `engines.node` floor
   from the selected upstream `package.json` (currently `>=26.13.0`; older refs
   without an engine declaration retain the `>=22.12.0` fallback), plus the
@@ -178,7 +178,7 @@ Assembles `dist/`:
   accidental drop (a route that stopped being discovered) is visible in the run
   without diffing tarballs.
 
-The version written into `package.json` comes from `SHIRONES_PACKAGE_VERSION`,
+The version written into `package.json` comes from `SHIRONE_PACKAGE_VERSION`,
 falling back to `0.0.0` when the resolver has not run (a local build stamps a
 placeholder — the real number is always the resolver's job).
 
@@ -193,7 +193,7 @@ non-negotiable:
   and `@astrojs/svelte` (`@astrojs/svelte` registers `svelte/*` subpaths and
   `@astrojs/svelte/client.js` in `optimizeDeps.include`), and `sharp`
   (Astro's image service imports it from the project root).
-  `shirones init` installs them all, so users still run one command.
+  `shirone init` installs them all, so users still run one command.
   Their ranges are derived from the upstream manifest by
   `resolvePeerDependencies`, which follows upstream's floor and widens an
   exact pin to its caret line. This matters because `dependencies` is
@@ -203,7 +203,7 @@ non-negotiable:
   where upstream does not declare the package. The generated project also
   receives upstream-derived ranges for `@astrojs/check` and `typescript`,
   because the documented `astro check` command must work immediately after
-  `shirones init`. Do not pin a runtime-critical package there that upstream
+  `shirone init`. Do not pin a runtime-critical package there that upstream
   also declares — that is how `sharp` drifted a minor behind and users' dev
   servers failed with `MissingSharp`.
 
@@ -224,11 +224,11 @@ The only step that proves the package actually works:
 
 1. Assert `astro.config.mjs` stays delegation-only. The theme runs the
    integration in every mode now — the repo's own `astro.config.mjs` is just
-   `integrations: [shirones()]` — so the file must not carry theme config
+   `integrations: [shirone()]` — so the file must not carry theme config
    again: option values belong in the theme's
    `src/config/integrationsConfig.ts` and wiring in
    `src/integration/index.ts`. The check fails on any `defineConfig` key other
-   than `integrations` and on a missing `shirones()` call. Two further
+   than `integrations` and on a missing `shirone()` call. Two further
    assertions keep the single entry point honest: `updateConfig()` must still
    set every key every mode needs (`base`, `trailingSlash`, `image`, `fonts`,
    `integrations`, `markdown`, `vite`), and
@@ -239,7 +239,7 @@ The only step that proves the package actually works:
    theme's `Icon.svelte`; `pnpm test:icons` covers those contracts with fixtures.
    The `integrations` key is also asserted *positively*: `defineConfig({})`
    passes a "no unexpected keys" test while installing nothing at all, and a
-   whole-file regex for `shirones(` is satisfied by a comment. Skipped when
+   whole-file regex for `shirone(` is satisfied by a comment. Skipped when
    `workspace/` has not been synced. See
    [troubleshooting](troubleshooting.md#config-ownership) for the drift this catches.
 2. `npm pack` the `dist/` directory into a real tarball and assert required
@@ -248,7 +248,7 @@ The only step that proves the package actually works:
    the real package manager — *not* by copying into `node_modules`, which
    skips lifecycle scripts and dependency resolution and therefore proves
    nothing.
-4. Run `shirones init` in it, then assert the scaffolded
+4. Run `shirone init` in it, then assert the scaffolded
    `src/content.config.ts` points every `glob({ base })` at a directory that
    exists. A dangling base only logs
    `[glob-loader] The base directory … does not exist` and the build succeeds
@@ -278,10 +278,10 @@ The only step that proves the package actually works:
    the server restarts, in a browser as much as here. See
    [troubleshooting](troubleshooting.md#validation) for the details.
 
-Set `SHIRONES_VALIDATE_BUILD=0` to skip both Astro phases when iterating on
+Set `SHIRONE_VALIDATE_BUILD=0` to skip both Astro phases when iterating on
 earlier lifecycle steps; tarball installation, scaffold, `init --force`, and
 `info` checks still run. If the static build is the local memory bottleneck but
-the dev server can still run, use `SHIRONES_VALIDATE_SKIP_PRODUCTION_BUILD=1`:
+the dev server can still run, use `SHIRONE_VALIDATE_SKIP_PRODUCTION_BUILD=1`:
 this skips only the static build and its output assertions, but still boots
 `astro dev` and crawls the module graph. Both `validate-and-publish` and
 `validate-only` run the **full** mode; the default `publish-only` mode skips
@@ -300,17 +300,17 @@ overridable by env var so CI can pass dispatch inputs straight through:
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `SHIRONES_UPSTREAM_REPO` | `https://github.com/LyraVoid/Shirone.git` | Theme clone URL |
-| `SHIRONES_UPSTREAM_REF` | `main` | Theme branch or tag |
-| `SHIRONES_PACKAGE_NAME` | `shirones` | Published package name |
-| `SHIRONES_PACKAGE_VERSION` | resolved by `version:next` | Exact version to publish |
-| `SHIRONES_PACKAGE_REPOSITORY` | this repository | `repository.url`; provenance cross-checks it |
-| `SHIRONES_PACKAGE_AUTHOR` | `LyraVoid` | Published author field |
-| `SHIRONES_PACKAGE_HOMEPAGE` | `https://github.com/LyraVoid/Shirone-NPM/wiki` | npm landing link |
-| `SHIRONES_VALIDATE_BUILD` | `1` | `0` skips both Astro phases; lifecycle and scaffold checks still run |
-| `SHIRONES_VALIDATE_SKIP_PRODUCTION_BUILD` | `0` | `1` skips the static build/output checks but still runs the dev-server smoke test |
-| `SHIRONES_PM` | `pnpm` | Package manager used inside validation; the package's user-facing `init` contract remains pnpm-only |
+| `SHIRONE_UPSTREAM_REPO` | `https://github.com/LyraVoid/Shirone.git` | Theme clone URL |
+| `SHIRONE_UPSTREAM_REF` | `main` | Theme branch or tag |
+| `SHIRONE_PACKAGE_NAME` | `shirone` | Published package name |
+| `SHIRONE_PACKAGE_VERSION` | resolved by `version:next` | Exact version to publish |
+| `SHIRONE_PACKAGE_REPOSITORY` | this repository | `repository.url`; provenance cross-checks it |
+| `SHIRONE_PACKAGE_AUTHOR` | `LyraVoid` | Published author field |
+| `SHIRONE_PACKAGE_HOMEPAGE` | `https://github.com/LyraVoid/Shirone-NPM/wiki` | npm landing link |
+| `SHIRONE_VALIDATE_BUILD` | `1` | `0` skips both Astro phases; lifecycle and scaffold checks still run |
+| `SHIRONE_VALIDATE_SKIP_PRODUCTION_BUILD` | `0` | `1` skips the static build/output checks but still runs the dev-server smoke test |
+| `SHIRONE_PM` | `pnpm` | Package manager used inside validation; the package's user-facing `init` contract remains pnpm-only |
 
 `CONTENT_ROOT` is intentionally **not** an env var: the user-facing directory is
-fixed to `shirones` so projects scaffolded with the test package keep working
+fixed to `shirone` so projects scaffolded with the test package keep working
 after the switch to the production name.

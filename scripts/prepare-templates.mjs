@@ -1,6 +1,6 @@
 /**
  * Step 1 — sync the upstream theme into `workspace/`, then turn it into the
- * `template/` tree that `shirones init` copies into a user's project.
+ * `template/` tree that `shirone init` copies into a user's project.
  *
  * The sync half (folded in from the former scripts/sync-from-upstream.mjs)
  * clones the theme fresh on every run: this repository stores no theme source,
@@ -12,11 +12,11 @@
  *     import { musicTracks } from "../data/music.ts";
  *     import type { FontConfig } from "../types/fontConfig.ts";
  *
- * In a user's project the same file lives at `shirones/config/musicConfig.ts`,
+ * In a user's project the same file lives at `shirone/config/musicConfig.ts`,
  * where `../data/` and `../types/` point at nothing. So relative escapes are
  * rewritten to the theme's `@/` alias (which the integration maps into the
  * installed package), except `../data/`, which becomes `./data/` because the
- * data modules are scaffolded alongside the config as `shirones/config/data/`.
+ * data modules are scaffolded alongside the config as `shirone/config/data/`.
  */
 
 import { execFileSync } from "node:child_process";
@@ -70,7 +70,7 @@ if (!existsSync(join(WORKSPACE_DIR, "src/integration/index.ts"))) {
 	console.error(
 		"[sync] ✗ workspace/src/integration/index.ts is missing.\n" +
 			`  The upstream ref "${ref}" does not contain the Astro Integration.\n` +
-			"  Point SHIRONES_UPSTREAM_REF at the branch that does.",
+			"  Point SHIRONE_UPSTREAM_REF at the branch that does.",
 	);
 	process.exit(1);
 }
@@ -139,7 +139,7 @@ await mkdir(TEMPLATE_DIR, { recursive: true });
 // `integrationsConfig.ts` is skipped for the opposite reason: nothing reads it
 // from the user's project. Package mode imports it from `src/config/` at build
 // time, so esbuild inlines it into `dist/index.js` — the copy in
-// `shirones/config/` would be inert. Every other file in this directory *is*
+// `shirone/config/` would be inert. Every other file in this directory *is*
 // live (consumed through the `@/` alias or via `loadConfigModule`), so shipping
 // an editable-looking file that does nothing would be a trap.
 const configCount = await copyWithRewrites(
@@ -329,14 +329,14 @@ console.log(
 await writeFile(
 	join(TEMPLATE_DIR, "astro.config.mjs"),
 	`import { defineConfig } from "astro/config";
-import shirones from "${PACKAGE_NAME}";
+import shirone from "${PACKAGE_NAME}";
 
 // Site-level settings (site URL, base, title, theme colour, fonts, …) live in
 // \`${CONTENT_ROOT}/config/\` so they stay typed and version-controlled with your
 // content. This file only wires the theme in.
 export default defineConfig({
   integrations: [
-    shirones({
+    shirone({
       // Override individual components by mirroring the theme's structure in
       // \`src/components/\`, or point at them explicitly:
       // components: { "atoms/blog/PostCard": "./src/components/PostCard.astro" },
@@ -377,8 +377,8 @@ if (existsSync(vsCodeExt)) {
 }
 
 // .gitignore — the theme's own, retargeted at a user project: the anime
-// snapshot cache lives under `shirones/config/data/` there, and the
-// integration's `.shirones/` scratch directory and `.shirones-backup/` recovery
+// snapshot cache lives under `shirone/config/data/` there, and the
+// integration's `.shirone/` scratch directory and `.shirone-backup/` recovery
 // directory need ignoring too.
 const themeGitignore = existsSync(join(WORKSPACE_DIR, ".gitignore"))
 	? await readFile(join(WORKSPACE_DIR, ".gitignore"), "utf8")
@@ -388,7 +388,7 @@ const userGitignore = `${themeGitignore
 		"src/data/anime-snapshots/*.json",
 		`${CONTENT_ROOT}/config/data/anime-snapshots/*.json`,
 	)
-	.trimEnd()}\n\n# shirones integration cache\n.shirones/\n.shirones-backup/\n`;
+	.trimEnd()}\n\n# shirone integration cache\n.shirone/\n.shirone-backup/\n`;
 // Ship as `_gitignore` for the same reason `.npmrc` becomes `_npmrc`: the real
 // `.gitignore` never survives packaging, so `init` renames this one back.
 await writeFile(join(TEMPLATE_DIR, "_gitignore"), userGitignore, "utf8");
@@ -446,8 +446,8 @@ npx ${PACKAGE_NAME} init --update   # add missing files without replacement
 npx ${PACKAGE_NAME} init --force    # replace the template after backing up the old copy
 \`\`\`
 
-\`--force\` moves the previous \`shirones/\`, \`public/\` and project scaffold files
-to \`.shirones-backup/\` before copying the installed template. See the package
+\`--force\` moves the previous \`shirone/\`, \`public/\` and project scaffold files
+to \`.shirone-backup/\` before copying the installed template. See the package
 documentation for the full configuration reference and component-override rules.
 `,
 	"utf8",
