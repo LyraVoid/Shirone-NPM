@@ -362,7 +362,6 @@ const DATA_MARKERS = [
 //     feature-gated widgets, integration-loaded files, explicit-map shadowed).
 const KNOWN_UNREACHABLE = new Set([
 	// Unused Material-3 atom library (no route imports them).
-	"components-atoms-action-ButtonGroup",
 	"components-atoms-action-FABMenu",
 	"components-atoms-action-SplitButton",
 	"components-atoms-display-BadgedBox",
@@ -384,7 +383,6 @@ const KNOWN_UNREACHABLE = new Set([
 	"components-atoms-navigation-NavigationBar",
 	"components-atoms-navigation-NavigationDrawer",
 	"components-atoms-navigation-NavigationRail",
-	"components-atoms-overlay-AlertDialog",
 	"components-atoms-overlay-Banner",
 	"components-atoms-overlay-BottomSheet",
 	"components-atoms-overlay-SheetSide",
