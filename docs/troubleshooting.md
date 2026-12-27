@@ -13,7 +13,7 @@ does nothing looks exactly like a release that worked.)
 
 **`npm publish` fails provenance verification.**
 `repository.url` in the published `package.json` must point at
-`yCENzh/shirones` — the repository whose workflow signs the release — not at the
+`LyraVoid/Shirone-NPM` — the repository whose workflow signs the release — not at the
 theme. `scripts/config.mjs` derives it from `GITHUB_REPOSITORY`; overriding
 `SHIRONES_PACKAGE_REPOSITORY` with the theme URL breaks it.
 

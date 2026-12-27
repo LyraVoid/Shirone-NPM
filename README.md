@@ -1,4 +1,4 @@
-# shirones — build & publish pipeline
+# Shirone-NPM — build & publish pipeline
 
 This repository packages the [Shirone](https://github.com/LyraVoid/Shirone) Astro
 theme as an npm package. **It contains no theme source**: everything is pulled
@@ -6,7 +6,7 @@ from upstream at build time, so the theme has exactly one source of truth.
 
 ## Using the package
 
-**Documentation lives at <https://github.com/yCENzh/shirones/wiki>** — installation,
+**Documentation lives at <https://github.com/LyraVoid/Shirone-NPM/wiki>** — installation,
 project layout, configuration, content, component overrides, the CLI and
 troubleshooting.
 

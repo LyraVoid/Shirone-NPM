@@ -6,7 +6,7 @@ import { parseSemver } from "./semver.mjs";
 const WORKSPACE_DIR = resolve("workspace");
 
 /**
- * Shared configuration for the shirones build pipeline.
+ * Shared configuration for the Shirone-NPM build pipeline.
  *
  * Defaults point at the production theme (upstream `LyraVoid/Shirone`, `main`)
  * and the production package name. Every value is overridable through an env
@@ -40,10 +40,10 @@ export const PACKAGE_VERSION = process.env.SHIRONES_PACKAGE_VERSION?.trim() || n
  */
 export const PACKAGE_REPOSITORY =
 	process.env.SHIRONES_PACKAGE_REPOSITORY ??
-	`https://github.com/${process.env.GITHUB_REPOSITORY ?? "yCENzh/shirones"}`;
+	`https://github.com/${process.env.GITHUB_REPOSITORY ?? "LyraVoid/Shirone-NPM"}`;
 
 /** Author recorded in the published package.json. */
-export const PACKAGE_AUTHOR = process.env.SHIRONES_PACKAGE_AUTHOR ?? "yCENzh";
+export const PACKAGE_AUTHOR = process.env.SHIRONES_PACKAGE_AUTHOR ?? "LyraVoid";
 
 /**
  * Landing page shown on npm.
@@ -55,7 +55,7 @@ export const PACKAGE_AUTHOR = process.env.SHIRONES_PACKAGE_AUTHOR ?? "yCENzh";
  */
 export const PACKAGE_HOMEPAGE =
 	process.env.SHIRONES_PACKAGE_HOMEPAGE ??
-	"https://github.com/yCENzh/shirones/wiki";
+	"https://github.com/LyraVoid/Shirone-NPM/wiki";
 
 /**
  * Directory name used inside the *user's* project for content and config.

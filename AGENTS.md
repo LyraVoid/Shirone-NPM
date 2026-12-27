@@ -1,4 +1,4 @@
-# Agent notes — shirones pipeline
+# Agent notes — Shirone-NPM pipeline
 
 ## Ground rules
 
@@ -91,7 +91,7 @@ three that change most often are also `workflow_dispatch` inputs:
 | Theme repository | `SHIRONES_UPSTREAM_REPO` | `upstream-repo` | `https://github.com/LyraVoid/Shirone.git` |
 | Branch or tag to package | `SHIRONES_UPSTREAM_REF` | `ref` | `main` |
 | Published package name | `SHIRONES_PACKAGE_NAME` | `package-name` | `shirones` |
-| Author in package.json | `SHIRONES_PACKAGE_AUTHOR` | — | `yCENzh` |
+| Author in package.json | `SHIRONES_PACKAGE_AUTHOR` | — | `LyraVoid` |
 | Repo recorded for provenance | `SHIRONES_PACKAGE_REPOSITORY` | — | this repository |
 
 A one-off run against a different fork or branch needs no commit — just pass the

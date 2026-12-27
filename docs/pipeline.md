@@ -305,8 +305,8 @@ overridable by env var so CI can pass dispatch inputs straight through:
 | `SHIRONES_PACKAGE_NAME` | `shirones` | Published package name |
 | `SHIRONES_PACKAGE_VERSION` | resolved by `version:next` | Exact version to publish |
 | `SHIRONES_PACKAGE_REPOSITORY` | this repository | `repository.url`; provenance cross-checks it |
-| `SHIRONES_PACKAGE_AUTHOR` | `yCENzh` | Published author field |
-| `SHIRONES_PACKAGE_HOMEPAGE` | `https://github.com/yCENzh/shirones/wiki` | npm landing link |
+| `SHIRONES_PACKAGE_AUTHOR` | `LyraVoid` | Published author field |
+| `SHIRONES_PACKAGE_HOMEPAGE` | `https://github.com/LyraVoid/Shirone-NPM/wiki` | npm landing link |
 | `SHIRONES_VALIDATE_BUILD` | `1` | `0` skips both Astro phases; lifecycle and scaffold checks still run |
 | `SHIRONES_VALIDATE_SKIP_PRODUCTION_BUILD` | `0` | `1` skips the static build/output checks but still runs the dev-server smoke test |
 | `SHIRONES_PM` | `pnpm` | Package manager used inside validation; the package's user-facing `init` contract remains pnpm-only |

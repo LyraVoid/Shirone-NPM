@@ -1,7 +1,7 @@
 # Plan: single-source Astro config
 
 **Status:** superseded — see the note below.
-**Applies to:** `yCENzh/Shirone` branch `fix` (at `831707e`), consumed by this
+**Applies to:** `LyraVoid/Shirone` branch `fix` (at `831707e`), consumed by this
 pipeline.
 **Predecessor:** `3990d1d` added a config-parity assertion to
 `scripts/validate.mjs`. That check catches *shape* drift. This plan removes the
@@ -11,7 +11,7 @@ duplication the check exists to police.
 > §4 (`image` leaving `PACKAGE_ONLY_KEYS`) had already shipped when this plan
 > was written; its status line said otherwise. The remaining Recommendation 3 —
 > source mode runs the integration too — is now implemented in
-> `yCENzh/Shirone` branch `feat/source-mode-integration`: the repo's
+> `LyraVoid/Shirone` branch `feat/source-mode-integration`: the repo's
 > `astro.config.mjs` is `integrations: [shirones()]`, and this repo's validate
 > check was rewritten from config-parity to config-ownership (see
 > `docs/troubleshooting.md#config-ownership`). One premise of Q3 below turned

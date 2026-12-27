@@ -12,7 +12,7 @@ on:
         required: false
         default: ""
       upstream-repo:
-        description: "Upstream clone URL (e.g. https://github.com/yCENzh/Shirone.git)"
+        description: "Upstream clone URL (e.g. https://github.com/LyraVoid/Shirone.git)"
         required: false
         default: ""
       package-name:
