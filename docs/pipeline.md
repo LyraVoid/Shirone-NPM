@@ -302,7 +302,7 @@ overridable by env var so CI can pass dispatch inputs straight through:
 | --- | --- | --- |
 | `SHIRONE_UPSTREAM_REPO` | `https://github.com/LyraVoid/Shirone.git` | Theme clone URL |
 | `SHIRONE_UPSTREAM_REF` | `main` | Theme branch or tag |
-| `SHIRONE_PACKAGE_NAME` | `shirone` | Published package name |
+| `SHIRONE_PACKAGE_NAME` | `@matsuzakayuki/shirone` | Published package name |
 | `SHIRONE_PACKAGE_VERSION` | resolved by `version:next` | Exact version to publish |
 | `SHIRONE_PACKAGE_REPOSITORY` | this repository | `repository.url`; provenance cross-checks it |
 | `SHIRONE_PACKAGE_AUTHOR` | `LyraVoid` | Published author field |

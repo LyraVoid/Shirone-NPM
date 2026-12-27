@@ -135,7 +135,10 @@ const pkgJson = JSON.parse(readFileSync(join(DIST_DIR, "package.json"), "utf8"))
 // along and doubled the download (57 MB → 114 MB) while the published
 // package itself stayed the same size. `validate.mjs` packs into its own
 // throwaway directory for the same reason.
-const tarball = join(TEST_DIR, `${pkgJson.name.replace("/", "-")}-${pkgJson.version}.tgz`);
+const tarball = join(
+	TEST_DIR,
+	`${pkgJson.name.replace(/^@/, "").replace("/", "-")}-${pkgJson.version}.tgz`,
+);
 run("npm", ["pack", DIST_DIR, "--pack-destination", TEST_DIR, "--silent"], ROOT);
 if (!existsSync(tarball)) {
 	console.error(`[override-test] pack produced no tarball at ${tarball}`);
@@ -177,7 +180,7 @@ run(PM, ["install"], TEST_DIR);
 // `npx shirone init` resolves the local bin and runs it directly; invoke the
 // bin the same way. (`pnpm exec shirone init` currently trips pnpm 11's
 // ignored-builds pre-check on a bare install — see the pnpm-11 caveat below.)
-const bin = join(TEST_DIR, "node_modules", ".bin", PACKAGE_NAME);
+const bin = join(TEST_DIR, "node_modules", ".bin", "shirone");
 if (!existsSync(bin)) {
 	console.error("[override-test] init binary not found after install");
 	process.exit(1);

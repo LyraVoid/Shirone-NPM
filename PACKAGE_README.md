@@ -137,8 +137,9 @@ user project's `public/` directory.
 
 ## Importing from the package
 
-Only import from the documented entry points (`shirone`,
-`shirone/collections`, `shirone/types/*`). Deep `shirone/src/...` paths are
+Only import from the documented entry points (`@matsuzakayuki/shirone`,
+`@matsuzakayuki/shirone/collections`, `@matsuzakayuki/shirone/types/*`). Deep
+`shirone/src/...` paths are
 internal implementation detail and may move between releases; mirror the
 theme's structure in your own `src/` tree instead.
 

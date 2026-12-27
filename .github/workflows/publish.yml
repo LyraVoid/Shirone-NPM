@@ -16,7 +16,7 @@ on:
         required: false
         default: ""
       package-name:
-        description: "npm package name (e.g. shirone)"
+        description: "npm package name (e.g. @matsuzakayuki/shirone)"
         required: false
         default: ""
       mode:
@@ -39,7 +39,7 @@ permissions:
 env:
   SHIRONE_UPSTREAM_REPO: ${{ github.event.inputs.upstream-repo || 'https://github.com/LyraVoid/Shirone.git' }}
   SHIRONE_UPSTREAM_REF: ${{ github.event.inputs.ref || 'main' }}
-  SHIRONE_PACKAGE_NAME: ${{ github.event.inputs.package-name || 'shirone' }}
+  SHIRONE_PACKAGE_NAME: ${{ github.event.inputs.package-name || '@matsuzakayuki/shirone' }}
   SHIRONE_PACKAGE_VERSION: ${{ github.event.inputs.version }}
 
 jobs:

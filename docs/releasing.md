@@ -45,7 +45,7 @@ exist so the pipeline is not hard-wired to one branch or one package name.
 | **Use workflow from** | `main` | GitHub's own field, not ours: *which branch's copy of `publish.yml` to run*. Change it only to test an edit to the workflow file on a branch before merging it. |
 | **Upstream branch/tag of the theme to package** | `main` | Cutting a release from a different theme branch, or packaging a tag (`v1.2.0`) for a reproducible build. |
 | **Clone URL of the theme repository** | `https://github.com/LyraVoid/Shirone.git` | Packaging a fork, or a rename of the theme repository. Must be a public clone URL — the job checks out with no credentials. |
-| **npm package name to publish** | `shirone` | Publishing under a scoped scratch name (for example `@you/shirone-experiment`) while experimenting. The switch away from the `shirone-test` trial package was exactly this field. |
+| **npm package name to publish** | `@matsuzakayuki/shirone` | Publishing under a different package name while experimenting. The unscoped `shirone` name is rejected by npm as too similar to `irone`. |
 | **Mode** | `publish-only` | `publish-only` (default) builds, uploads, and publishes without running the test suites, packed-package validation, or override suite. `validate-and-publish` runs all checks (unit tests, icon contract, real packed-tarball lifecycle/dev smoke test, and override suite) before publishing. `validate-only` runs the same build and checks, uploads the artifact for 14 days on success, and skips the publish job. This replaces the old `dry-run` checkbox; choose `validate-only` for a non-publishing rehearsal. |
 
 ## Where the version comes from
@@ -75,7 +75,7 @@ with required reviewers in repository settings.
 
 ## Package naming
 
-The production package is `shirone`, the default in `scripts/config.mjs` and
+The production package is `@matsuzakayuki/shirone`, the default in `scripts/config.mjs` and
 the `env:` block of `.github/workflows/publish.yml`. During development the
 pipeline published as `shirone-test` while npm permissions for the real name
 were still being arranged; the switch was exactly the `PACKAGE_NAME` default,
@@ -93,7 +93,7 @@ in both packages, so a blog scaffolded with the test package keeps working
 after switching.
 
 Before a production publish, confirm the npm token in `NPM_TOKEN` has publish
-rights on the `shirone` name. The package inherits its Node.js engine floor
+rights on the `@matsuzakayuki/shirone` name. The package inherits its Node.js engine floor
 from the selected upstream ref (currently `>=26.13.0`; older refs without an
 engine declaration retain the `>=22.12.0` fallback). The workflow runs on the
 current Node LTS.
@@ -123,5 +123,5 @@ runs in CI. Export `SHIRONE_PACKAGE_VERSION` to pin it.
 Override anything with the env vars in [pipeline.md](./pipeline.md#configuration):
 
 ```bash
-SHIRONE_UPSTREAM_REF=main SHIRONE_PACKAGE_NAME=shirone pnpm all
+SHIRONE_UPSTREAM_REF=main SHIRONE_PACKAGE_NAME=@matsuzakayuki/shirone pnpm all
 ```

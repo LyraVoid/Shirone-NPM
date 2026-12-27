@@ -498,13 +498,15 @@ async function scanLocalImports(dir) {
 }
 
 // ── 6. package.json ─────────────────────────────────────────────────────────
-// Register the CLI under both `shirone` and the published package name so
-// `pnpm ${PACKAGE_NAME} init` works alongside `npx shirone init`.
+// Register the CLI as `shirone`; also register unscoped scratch package names
+// so `pnpm ${PACKAGE_NAME} init` works alongside `npx shirone init`.
 // No `./` prefix: npm's publisher normalises a leading `./` away anyway and
 // logs a misleading "bin[...] was invalid and removed" warning for it, so
 // write the already-normalised form and stay warning-free.
 const bin = { shirone: "bin/cli.mjs" };
-if (PACKAGE_NAME !== "shirone") bin[PACKAGE_NAME] = "bin/cli.mjs";
+if (!PACKAGE_NAME.startsWith("@") && PACKAGE_NAME !== "shirone") {
+	bin[PACKAGE_NAME] = "bin/cli.mjs";
+}
 
 // Pin the published package to the pnpm that built and validated it. The CLI
 // does not invoke an older pnpm directly: it routes this pin through Corepack,

@@ -21,7 +21,8 @@ export const UPSTREAM_REPO =
 export const UPSTREAM_REF = process.env.SHIRONE_UPSTREAM_REF ?? "main";
 
 /** Published npm package name. */
-export const PACKAGE_NAME = process.env.SHIRONE_PACKAGE_NAME ?? "shirone";
+export const PACKAGE_NAME =
+	process.env.SHIRONE_PACKAGE_NAME ?? "@matsuzakayuki/shirone";
 
 /**
  * Version to publish. Decided by `scripts/resolve-version.mjs` (patch bump of

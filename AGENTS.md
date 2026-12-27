@@ -90,7 +90,7 @@ three that change most often are also `workflow_dispatch` inputs:
 | --- | --- | --- | --- |
 | Theme repository | `SHIRONE_UPSTREAM_REPO` | `upstream-repo` | `https://github.com/LyraVoid/Shirone.git` |
 | Branch or tag to package | `SHIRONE_UPSTREAM_REF` | `ref` | `main` |
-| Published package name | `SHIRONE_PACKAGE_NAME` | `package-name` | `shirone` |
+| Published package name | `SHIRONE_PACKAGE_NAME` | `package-name` | `@matsuzakayuki/shirone` |
 | Author in package.json | `SHIRONE_PACKAGE_AUTHOR` | — | `LyraVoid` |
 | Repo recorded for provenance | `SHIRONE_PACKAGE_REPOSITORY` | — | this repository |
 
